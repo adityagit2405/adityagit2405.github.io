@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Kumar portfolio</title>
+<meta name="claude:search" content="A personal portfolio site for a growth analyst and builder-operator, with case studies, experience, leadership and skills. Visitors filter case studies by type and open each one as a full write-up with problem, method, findings and results. Deep navy page with sky-blue and pink accents and a dotted funnel illustration, like a modern consultant or designer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2d4d;--line:#21446a;--ink:#fff;--dim:#a9c0d8;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}h1,h2,h3{line-height:1.05;margin:0}h2{font-size:clamp(32px,5vw,48px);font-weight:300}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lead{color:var(--dim);max-width:62ch}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:60px;overflow-x:auto}
+nav b{font-weight:700;margin-right:auto;white-space:nowrap}nav .wrap>*{flex:none}@media(max-width:520px){nav a[href='#skills']{display:none}nav .wrap{gap:14px}}nav a{color:var(--dim);text-decoration:none;white-space:nowrap;padding:10px 0}nav a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap"><b>Aditya Kumar</b><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:56px 20px 64px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:300;letter-spacing:-.02em}
+.hero p{font-size:clamp(18px,2.2vw,21px);color:var(--dim);max-width:34ch;margin:20px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--sky);color:var(--sky);border-radius:999px;padding:6px 14px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.cta .btn.main{background:var(--pink);border-color:var(--pink);color:#0a2540;font-weight:700}
+.pic{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px}
+.pic svg{width:100%;height:auto;display:block}.pic small{color:var(--dim);font-size:14px}
+</style>
+<header class="wrap hero">
+  <div>
+    <h1>I find where growth leaks, and build the fix.</h1>
+    <p>Business analytics student in Bengaluru. Funnels, tracking and search, plus the tools and teams to act on them.</p>
+    <div class="chips"><span>Growth and product analytics</span><span>Search and AI search</span><span>Operations and building</span></div>
+    <div class="cta"><a class="btn main" href="#work">See case studies</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <figure class="pic" style="margin:0">
+    <svg id="funnel" viewBox="0 0 600 360" role="img" aria-label="90+ marketed programmes funnel into about 22 enquiry-form options">
+      <text x="20" y="28" fill="#a9c0d8" font-size="15">Marketed programmes</text>
+      <text x="20" y="54" fill="#fff" font-size="30" font-weight="700">90+</text>
+      <text x="580" y="28" fill="#a9c0d8" font-size="15" text-anchor="end">Enquiry-form options</text>
+      <text x="580" y="54" fill="#ff5c8a" font-size="30" font-weight="700" text-anchor="end">~22</text>
+      <path d="M200 80 L200 330 L400 250 L400 160 Z" fill="#8fd3ff" opacity=".08"/>
+      <g id="dots"></g>
+    </svg>
+    <figcaption><small>From my admissions funnel audit: what was marketed against what a student could actually pick.</small></figcaption>
+  </figure>
+</header>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.figs div{background:var(--bg);padding:22px}.figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:300;color:var(--sky)}.figs span{color:var(--dim);font-size:15px}
+</style>
+<div class="wrap" style="padding-bottom:64px"><div class="figs" id="figs"></div></div>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+.filters button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#0a2540;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--sky);transform:translateY(-2px)}
+.card .big{font-size:40px;font-weight:300;color:var(--pink);line-height:1}.card .big small{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+.card h3{font-size:22px;font-weight:600}.card p{margin:0;color:var(--dim);font-size:16px}.card .meta{font-size:14px;color:var(--sky)}
+.card.feat{background:linear-gradient(160deg,#123a63,var(--bg2))}
+</style>
+<section id="work"><div class="wrap">
+  <h2>Case studies</h2>
+  <p class="lead">Each one opens as a full write-up: the problem, what I did, what I found and what changed.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:0}.tl div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl span{color:var(--dim);font-size:15px}.tl b{font-weight:600}.tl p{margin:4px 0 0;color:var(--dim);font-size:16px}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience and leadership</h2>
+  <div class="tl" id="tl" style="margin-top:28px"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.sk div{border-top:2px solid var(--sky);padding-top:14px}.sk h3{font-size:18px;font-weight:600;margin-bottom:8px}.sk p{margin:0;color:var(--dim)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:40px}
+.edu div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}.edu b{font-size:32px;font-weight:300;color:var(--sky);display:block}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Skills and education</h2>
+  <div class="sk" id="sk"></div>
+  <div class="edu">
+    <div><b>9.13 / 10</b>BBA, Business Analytics and Marketing<br><span style="color:var(--dim)">Presidency University, Bengaluru · 2024 to 2027</span></div>
+    <div><b>95%</b>Class XII, Commerce<br><span style="color:var(--dim)">Army Public School · 2024</span></div>
+    <div><b>3</b>Certifications<br><span style="color:var(--dim)">Google Analytics (Google Skillshop) · Data Analytics Job Simulation (Deloitte via Forage) · AI Literacy (IBM)</span></div>
+  </div>
+</div></section>
+
+<style>
+#contact h2{font-size:clamp(36px,6vw,64px)}#contact .cta{margin-top:24px}
+footer{padding:28px 0 48px;color:var(--dim);font-size:14px}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>Let's talk.</h2>
+  <p class="lead">Open to Founder's Office, product or growth analyst and growth marketing roles in Bengaluru or remote.</p>
+  <div class="cta">
+    <a class="btn main" href="mailto:workwithaditya.2405@gmail.com">workwithaditya.2405@gmail.com</a>
+    <a class="btn" href="https://linkedin.com/in/aditya-panpaws">LinkedIn</a>
+    <a class="btn" href="https://github.com/adityagit2405">GitHub</a>
+  </div>
+</div></section>
+<footer class="wrap">Aditya Kumar · Bengaluru</footer>
+
+<style>
+#case{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none}
+#case.on{display:block}
+#case .top{position:sticky;top:0;background:rgba(10,37,64,.95);border-bottom:1px solid var(--line)}
+#case .top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+#case article{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+#case h1{font-size:clamp(34px,5.5vw,52px);font-weight:300;margin:10px 0 14px}
+#case h3{font-size:14px;color:var(--sky);font-weight:600;margin:34px 0 10px}
+#case ul{padding-left:20px;margin:0}#case li{margin:6px 0}
+#case .sum{font-size:20px;color:var(--dim)}
+#case .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:24px}
+#case .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}#case .stats b{font-size:32px;font-weight:300;color:var(--pink);display:block}#case .stats span{color:var(--dim);font-size:15px}
+#case .tools{display:flex;flex-wrap:wrap;gap:8px}#case .tools span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+#case .note{margin-top:34px;padding:14px 16px;border-left:3px solid var(--pink);background:var(--bg2);color:var(--dim);font-size:15px}
+#case img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+</style>
+<div id="case" role="dialog" aria-modal="true" aria-label="Case study">
+  <div class="top"><div class="wrap"><b>Aditya Kumar</b><button id="close">Close</button></div></div>
+  <article id="caseBody"></article>
+</div>
+
+<script>
+{
+/* ============================================================
+   EDIT YOUR CONTENT HERE. Everything on the page is drawn from
+   these lists. To add a project, copy one block in CASES, give it
+   a new id (letters, digits, hyphens), and fill the fields.
+   Leave a field out (or empty) and it simply won't show.
+   Images: put the file next to index.html on your host and add
+   imgs:["file.png"]. Link a single case as  yoursite/#case-<id>
+   ============================================================ */
+
+const FIGS = [
+  ["120", "volunteers led"],
+  ["500K+", "Instagram views driven"],
+  ["5 × 8", "AI engines × weeks studied"],
+  ["170", "field workers supervised"],
+  ["280+", "festival participants"],
+  ["9.13", "CGPA"]
+];
+
+const TAGS = ["All", "Analytics", "Growth and search", "Building", "Leadership"];
+
+const CASES = [
+  {
+    id: "funnel", featured: true,
+    title: "Fixing a university's admissions funnel",
+    org: "Private university, Bengaluru · Analytics internship", when: "Jun to Jul 2026",
+    tags: ["Analytics", "Growth and search"],
+    big: ["90+ → ~22", "programmes vs form options"],
+    summary: "Students saw 90+ programmes but could only enquire about roughly 22, and tracking broke between the university's two domains.",
+    problem: "The university marketed more than 90 programmes across two websites. Enquiries were the start of admissions, but nobody had checked that the enquiry form matched what was marketed, or that visits were tracked from one domain to the other.",
+    did: [
+      "Crawled both domains live and mapped every marketed programme to the enquiry form.",
+      "Inspected the tag setup in Google Tag Manager and GA4 to follow a visitor across domains.",
+      "Benchmarked 7 competitor institutions on site structure, SEO, social, YouTube and programme pages; added Core Web Vitals and keyword rankings.",
+      "Scored 30 opportunities by effort, impact, timeline and owner."
+    ],
+    found: [
+      "90+ marketed programmes collapsed into about 22 enquiry-form options.",
+      "Cross-domain tracking broke because the two sites used separate tag containers."
+    ],
+    changed: [
+      "Conversion improvements to the homepage shipped and are live.",
+      "A 90-day SEO, AEO and GEO plan and a 3-year organic growth roadmap built on zero paid media.",
+      "A 9-sheet live tracker and a 51-page report for leadership."
+    ],
+    stats: [["90+", "programmes marketed"], ["~22", "form options"], ["7", "competitors benchmarked"], ["30", "opportunities scored"]],
+    tools: ["GA4", "Google Tag Manager", "Search Console", "Excel", "Site crawl"],
+    note: "Internal data is not shown. Redacted examples available on request."
+  },
+  {
+    id: "ai-search", featured: true,
+    title: "How AI engines pick which institutions to recommend",
+    org: "Research study during internship", when: "Jun to Jul 2026 · 8 weeks",
+    tags: ["Growth and search", "Analytics"],
+    big: ["5 × 8", "engines × weeks"],
+    summary: "An 8-week study of 20 standard questions across 5 AI engines, tracking how answers drift and which sources get cited.",
+    problem: "Students now ask AI assistants which college to choose. No one knew which sources these engines rely on, or how stable their answers are from week to week.",
+    did: [
+      "Designed a standard set of 20 questions a prospective student would ask.",
+      "Asked all 5 AI engines every question every week for 8 weeks and logged answers and cited sources.",
+      "Measured answer drift over time and the source patterns behind each recommendation."
+    ],
+    found: [
+      "Aggregator sites were cited far more often than university websites.",
+      "Which institutions got recommended depended heavily on those third-party sources."
+    ],
+    changed: [
+      "The findings shaped the AEO and GEO parts of the 90-day plan: what to publish, where, and how to make it machine-readable."
+    ],
+    stats: [["20", "standard questions"], ["5", "AI engines"], ["8", "weeks logged"]],
+    tools: ["AI answer engines", "Structured logging", "Excel"]
+  },
+  {
+    id: "eunoia", featured: true,
+    title: "Directing EUNOIA, a 280-participant college festival",
+    org: "Festival Director · Presidency School of Commerce", when: "Jan 2026 to now",
+    tags: ["Leadership", "Growth and search"],
+    big: ["500K+", "Instagram views"],
+    summary: "Led 120 volunteers across 7 verticals, brought in national sponsors and drove 500K+ Instagram views. Now co-directing a bigger 2027 edition.",
+    problem: "A student festival has to sell sponsorships, fill events and run on the day with volunteers, all with no budget for paid marketing.",
+    did: [
+      "Led 120 volunteers across 7 verticals.",
+      "Owned end-to-end marketing, sponsorship strategy and brand positioning.",
+      "Built a web app and CMS for the 2027 edition to replace scattered spreadsheets."
+    ],
+    found: [],
+    changed: [
+      "280+ participants from 17+ institutions.",
+      "Sponsors included Amul, Red Bull, Royal Enfield, IAAM and JK Shah.",
+      "500K+ Instagram views, 15K+ new viewers and 86K+ likes.",
+      "Feb 2027 edition: 10 events, 200 volunteers, targeting 700+ participants from 25+ colleges and ₹8-10 lakh revenue."
+    ],
+    stats: [["120", "volunteers"], ["280+", "participants"], ["17+", "institutions"], ["86K+", "likes"]],
+    tools: ["Sponsorship sales", "Instagram", "Team leadership", "Web app and CMS"]
+  },
+  {
+    id: "platform",
+    title: "A festival management platform to replace spreadsheets",
+    org: "EUNOIA 2027", when: "Sep 2026",
+    tags: ["Building"],
+    big: ["1", "system for events, people and teams"],
+    summary: "One web app and CMS for events, registrations and operations, so non-technical teammates can update content without a developer.",
+    problem: "Events, registrations and team assignments lived in scattered spreadsheets that broke as the festival grew.",
+    did: ["Designed a data model around event verticals, participants and team assignments.", "Built the web app and a CMS for non-technical editors."],
+    changed: ["The Feb 2027 edition runs on one system instead of many sheets."],
+    tools: ["Web app", "CMS", "Data modelling", "AI-assisted development"]
+  },
+  {
+    id: "freelance",
+    title: "Websites and growth audits for small businesses",
+    org: "Freelance consultant", when: "Apr 2026 to now",
+    tags: ["Building", "Growth and search"],
+    big: ["End to end", "brief to deployment"],
+    summary: "Growth audits and SEO, AEO and GEO plans for small businesses, plus websites built from brief to launch, including a B2B portal for an export trade chamber.",
+    did: [
+      "Ran growth audits focused on digital identity, AI-readable websites and qualified customer acquisition.",
+      "Built a B2B portal with buyer and seller registration, product listings and admin for an export trade chamber.",
+      "Built a website for a producer company.",
+      "Handled scoping, pricing, timelines and handover myself."
+    ],
+    tools: ["SEO, AEO, GEO", "CMS", "Automation", "Figma", "Framer"]
+    /* Add a measured result here when you have one, e.g. changed:["Enquiries rose from x to y a month"] */
+  },
+  {
+    id: "crm",
+    title: "Auditing an admissions CRM",
+    org: "Meritto CRM audit", when: "Jul to Nov 2026",
+    tags: ["Analytics"],
+    big: ["4", "areas audited"],
+    summary: "Reviewed how a university used its admissions CRM, from lead sources to follow-up, to scope a custom CRM proposal.",
+    did: ["Audited tool usage, lead-source tracking, follow-up flow and conversion pages.", "Listed the gaps and scoped a custom CRM proposal."],
+    tools: ["Meritto", "Lead-source analysis", "Process mapping"]
+  },
+  {
+    id: "design",
+    title: "Website and motion design for agency projects",
+    org: "OhmyWeb (freelance)", when: "Apr to Oct 2026",
+    tags: ["Building"],
+    big: ["UI + motion", "for university web properties"],
+    summary: "Designed interfaces for agency builds, including university websites, and set motion and interaction standards across projects.",
+    did: ["Designed creative, interactive and performance-efficient interfaces.", "Set motion, transition and interaction standards across builds."],
+    tools: ["Figma", "Framer", "Relume", "Motion design"]
+  },
+  {
+    id: "retail",
+    title: "Retail sales analysis",
+    org: "Academic project", when: "Jan 2026",
+    tags: ["Analytics"],
+    big: ["Margins", "traced to discounting"],
+    summary: "Cleaned raw retail data, built KPI cards and a pivot dashboard, and traced margin erosion to heavy discounting and low-margin categories.",
+    changed: ["Recommended pricing and category changes."],
+    tools: ["Excel", "Pivot tables", "Dashboards"]
+  },
+  {
+    id: "hospital-db",
+    title: "Hospital management database",
+    org: "Academic project", when: "",
+    tags: ["Analytics", "Building"],
+    big: ["15+", "tables"],
+    summary: "A relational database of 15+ tables with joins, views, triggers, functions and PL/SQL.",
+    tools: ["SQL", "PL/SQL"]
+  },
+  {
+    id: "research",
+    title: "Barriers to AI and robotics in rural agriculture",
+    org: "Research paper, Presidency University", when: "Feb to Apr 2026",
+    tags: ["Analytics"],
+    big: ["Paper", "developing economies"],
+    summary: "Analysed the financial, infrastructure and socio-economic barriers to adopting AI and robotics in rural farming.",
+    tools: ["Literature review", "Research writing"]
+  }
+];
+
+const TIMELINE = [
+  ["Jan 2026 to now", "Festival Director, EUNOIA", "Presidency School of Commerce. 120 volunteers, 280+ participants, national sponsors."],
+  ["Apr 2026 to now", "Freelance growth and web consultant", "Independent and OhmyWeb. Audits, websites, a B2B portal, UI and motion design."],
+  ["Feb 2026 to now", "Student Social Media Head", "Presidency University. Content strategy for the official accounts."],
+  ["Jun to Jul 2026", "Digital Marketing Analytics Intern", "Presidency University. Admissions funnel, AI search study, competitor benchmark."],
+  ["Mar 2026", "Operations Supervisor", "Team District by Zomato. 170 field workers across four consecutive nights."],
+  ["Sep 2025 to Aug 2026", "Promotion Head, then Vice President", "El Fortuna Marketing Club. Five-member team, 300K+ reach and 5,000+ engagements."]
+];
+
+const SKILLS = [
+  ["Data and analytics", "SQL, PL/SQL, Python, Excel, Google Sheets, Tableau, GA4, Search Console, Google Tag Manager, funnel analysis, dashboards"],
+  ["Growth and marketing", "SEO, AEO, GEO, Meta Ads, campaign and content strategy, social media"],
+  ["Product and design", "Figma, Framer, Relume, CMS, motion and interaction design"],
+  ["AI", "Claude, AI-assisted development, prompt engineering, generative AI research"],
+  ["Working with people", "Team leadership, stakeholder management, project coordination, writing"]
+];
+
+/* ---------------- rendering (no need to edit below) ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+$("#figs").innerHTML = FIGS.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+
+let tag = "All";
+const drawFilters = () => {
+  $("#filters").innerHTML = TAGS.map(t => `<button aria-pressed="${t === tag}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+};
+const drawGrid = () => {
+  const list = CASES.filter(c => tag === "All" || c.tags.includes(tag));
+  $("#grid").innerHTML = list.map(c => `
+    <a class="card${c.featured ? " feat" : ""}" href="#case-${esc(c.id)}">
+      ${c.big ? `<div class="big">${esc(c.big[0])}<small>${esc(c.big[1])}</small></div>` : ""}
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.summary)}</p>
+      <span class="meta">${esc([c.org, c.when].filter(Boolean).join(" · "))}</span>
+    </a>`).join("");
+};
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  tag = b.dataset.t; drawFilters(); drawGrid();
+  try { localStorage.setItem("pf-tag", tag); } catch (_) {}
+});
+try { const t = localStorage.getItem("pf-tag"); if (TAGS.includes(t)) tag = t; } catch (_) {}
+drawFilters(); drawGrid();
+
+$("#tl").innerHTML = TIMELINE.map(([d, r, p]) => `<div><span>${esc(d)}</span><div style="display:block;border:0;padding:0"><b>${esc(r)}</b><p>${esc(p)}</p></div></div>`).join("");
+$("#sk").innerHTML = SKILLS.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+
+const list = (h, arr) => arr && arr.length ? `<h3>${h}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+const openCase = id => {
+  const c = CASES.find(x => x.id === id);
+  if (!c) { $("#case").classList.remove("on"); document.body.style.overflow = ""; return; }
+  $("#caseBody").innerHTML = `
+    <span style="color:var(--sky)">${esc([c.org, c.when].filter(Boolean).join(" · "))}</span>
+    <h1>${esc(c.title)}</h1>
+    <p class="sum">${esc(c.summary)}</p>
+    ${c.stats ? `<div class="stats">${c.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
+    ${c.problem ? `<h3>The problem</h3><p>${esc(c.problem)}</p>` : ""}
+    ${list("What I did", c.did)}
+    ${list("What I found", c.found)}
+    ${list("What changed", c.changed)}
+    ${c.imgs ? `<h3>Proof</h3>${c.imgs.map(s => `<p><img src="${esc(s)}" alt=""></p>`).join("")}` : ""}
+    ${c.tools ? `<h3>Tools and skills</h3><div class="tools">${c.tools.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+    ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}`;
+  $("#case").classList.add("on"); $("#case").scrollTop = 0; document.body.style.overflow = "hidden";
+  $("#close").focus();
+};
+const route = () => {
+  const h = location.hash.slice(1);
+  if (h.startsWith("case-")) openCase(h.slice(5)); else openCase(null);
+};
+$("#close").addEventListener("click", () => { location.hash = "work"; });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#case").classList.contains("on")) location.hash = "work"; });
+addEventListener("hashchange", route); route();
+
+/* hero funnel: 90 dots on the left narrowing to 22 on the right */
+const NS = "http://www.w3.org/2000/svg", g = $("#dots");
+const dot = (x, y, r, fill, op) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r); c.setAttribute("fill", fill); c.setAttribute("opacity", op); g.appendChild(c); };
+for (let i = 0; i < 90; i++) { const col = i % 6, row = Math.floor(i / 6); dot(40 + col * 24, 86 + row * 16.5, 5, "#8fd3ff", .85); }
+for (let i = 0; i < 22; i++) { const col = i % 3, row = Math.floor(i / 3); dot(500 + col * 24, 150 + row * 16.5, 6, "#ff5c8a", 1); }
+for (let i = 0; i < 26; i++) { const t = i / 25; dot(200 + t * 200, 205 + Math.sin(i * 1.7) * (125 - t * 80) * .8, 3, "#fff", .35); }
+}
+</script>
+</body>
+</html>
